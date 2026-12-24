@@ -1,16 +1,69 @@
-# React + Vite
+# Accessible LMS Prototype – Neurodivergent Learning Assistant
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+ICT620 IT Capstone Project, Murdoch University.
 
-Currently, two official plugins are available:
+A React prototype of a university learning management system (LMS) page, designed with
+accessibility features for neurodivergent students. The sample course is **ICT513 Data Analytics**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Live demo:** https://ict620-lms.onrender.com/
 
-## React Compiler
+Related project: [ict620-browser-extension](https://github.com/shuvo130/ict620-browser-extension)
+(AI Chrome extension: Task Break Down, Summarise Text, Guided Notes).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+> This is a standalone demonstration. It is not connected to Murdoch's live LMS,
+> authentication or student records. Some links are placeholders.
 
-## Expanding the Oxlint configuration
+## Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- Course navigation with expandable weekly sections
+- **Mark as Done** for activities (stored in the browser session only)
+- Collapsible left and right side panels
+- Floating, draggable **accessibility toolbar**:
+  - Font type and font size
+  - Text colour and selection highlight colour
+  - Text-to-speech (uses the browser's built-in speech)
+  - Focus mode to reduce visual distractions
+  - Reset to default
+
+## Run locally
+
+Requires Node.js 20 or later.
+
+```bash
+npm install
+npm run dev
+```
+
+Then open the address shown in the terminal (usually http://localhost:5173).
+
+Other commands:
+
+| Command | Purpose |
+|---|---|
+| `npm run build` | Production build into `dist/` |
+| `npm run preview` | Preview the production build locally |
+| `npm run lint` | Run Oxlint |
+
+## Deploy on Render (Static Site)
+
+- Build command: `npm install && npm run build`
+- Publish directory: `dist`
+
+## Tech stack
+
+React 19, Vite, plain CSS.
+
+## Known limitations
+
+- Activity completion and toolbar settings may reset after a page refresh.
+- The OpenDyslexic option may fall back to Arial.
+- Text-to-speech voice and availability depend on the browser and operating system.
+
+## Project structure
+
+| Path | Purpose |
+|---|---|
+| `src/App.jsx` | Page layout, course content and accessibility toolbar |
+| `src/App.css`, `src/index.css` | Styles |
+| `src/main.jsx` | React entry point |
+| `public/` | Static assets (icons) |
